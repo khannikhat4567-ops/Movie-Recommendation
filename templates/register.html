@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="ri-movie-2-fill"></i>
+                <h2>Create Account</h2>
+                <p>Join CineAI and discover amazing movies</p>
+            </div>
+            <form method="POST" action="/register" class="auth-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="ri-user-line"></i>
+                        Username
+                    </label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">
+                        <i class="ri-mail-line"></i>
+                        Email
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <i class="ri-lock-line"></i>
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Create a password (min 6 chars)" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">
+                        <i class="ri-lock-line"></i>
+                        Confirm Password
+                    </label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn-primary auth-btn">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login">Sign In</a></p>
+            </div>
+    </div>
+</section>
+{% endblock %}

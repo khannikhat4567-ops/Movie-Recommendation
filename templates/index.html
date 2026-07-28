@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="tag">
+            <i class="ri-sparkling-fill"></i>
+            AI Powered Recommendation
+        </span>
+        <h1>Discover Movies You'll Love</h1>
+        <p>Search over 5000+ movies and let AI recommend the perfect movie for your next watch.</p>
+        <div class="hero-buttons">
+            <a href="/recommendation" class="btn-primary">Get Started</a>
+            <a href="#trending" class="btn-secondary">Browse Movies</a>
+        </div>
+        <div class="search-box">
+            <input type="text" id="hero-search" placeholder="Search Movies..." autocomplete="off">
+            <button id="hero-search-btn"><i class="ri-search-line"></i></button>
+            <div id="hero-suggestions" class="search-suggestions"></div>
+        </div>
+    </div>
+    <div class="stats">
+        <div>
+            <h2>5000+</h2>
+            <p>Movies</p>
+        </div>
+        <div>
+            <h2>20+</h2>
+            <p>Genres</p>
+        </div>
+        <div>
+            <h2>98%</h2>
+            <p>AI Accuracy</p>
+        </div>
+        <div>
+            <h2>24/7</h2>
+            <p>Available</p>
+        </div>
+    </div>
+    <div class="scroll-down">
+        <i class="ri-arrow-down-line"></i>
+    </div>
+</section>
+
+<!-- ================= TRENDING ================= -->
+<section id="trending" class="trending">
+    <div class="section-header">
+        <h2>🔥 Trending Movies</h2>
+        <a href="/recommendation">View All</a>
+    </div>
+    <div class="movie-slider">
+        {% for movie in movies %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <span>⭐ {{ movie.rating }}</span>
+                    <p>{{ movie.genre[:40] }}{% if movie.genre|length > 40 %}...{% endif %}</p>
+                    <div class="buttons">
+                        <button class="watch-btn" onclick="event.preventDefault(); window.location.href='/movie/{{ movie.title }}'">View</button>
+                        <button class="ai-btn" onclick="event.preventDefault(); window.location.href='/recommendation?movie={{ movie.title }}'">AI Similar</button>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ================= GENRES ================= -->
+<section id="genres" class="genres">
+    <h2>Browse Genres</h2>
+    <p class="subtitle">Click a genre to discover movies</p>
+    <div class="genre-container" id="genre-container">
+        {% for genre in genres %}
+        <span onclick="location.href='/genre/{{ genre }}'" class="genre-tag">{{ genre }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features">
+    <h2>Why Choose CineAI?</h2>
+    <div class="feature-grid">
+        <div class="feature">
+            <i class="ri-robot-2-fill"></i>
+            <h3>AI Powered</h3>
+            <p>Personalized recommendations using Machine Learning.</p>
+        </div>
+        <div class="feature">
+            <i class="ri-movie-fill"></i>
+            <h3>5000+ Movies</h3>
+            <p>Discover movies from every genre and language.</p>
+        </div>
+        <div class="feature">
+            <i class="ri-heart-fill"></i>
+            <h3>Favorites</h3>
+            <p>Save your favorite movies and build your watchlist.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h2><i class="ri-movie-2-fill"></i> CineAI</h2>
+            <p>AI Powered Movie Recommendation System</p>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="/">Home</a>
+            <a href="/recommendation">Recommendations</a>
+            <a href="/login">Login</a>
+        </div>
+        <div class="footer-links">
+            <h4>Genres</h4>
+            <a href="/genre/Action">Action</a>
+            <a href="/genre/Comedy">Comedy</a>
+            <a href="/genre/Drama">Drama</a>
+            <a href="/genre/Horror">Horror</a>
+        </div>
+    </div>
+    <p class="copyright">
+        © 2026 CineAI. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('hero-search');
+    const searchBtn = document.getElementById('hero-search-btn');
+    const suggestions = document.getElementById('hero-suggestions');
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', function() {
+            const query = this.value.trim();
+            if (query.length < 2) {
+                suggestions.innerHTML = '';
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            fetch('/search?query=' + encodeURIComponent(query))
+                .then(res => res.json())
+                .then(data => {
+                    suggestions.innerHTML = '';
+                    suggestions.style.display = data.length ? 'block' : 'none';
+                    data.forEach(movie => {
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-item';
+                        div.textContent = movie;
+                        div.onclick = function() {
+                            window.location.href = '/movie/' + encodeURIComponent(movie);
+                        };
+                        suggestions.appendChild(div);
+                    });
+                });
+        });
+
+        searchBtn.addEventListener('click', function() {
+            const query = searchInput.value.trim();
+            if (query) {
+                window.location.href = '/movie/' + encodeURIComponent(query);
+            }
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBtn.click();
+            }
+        });
+
+        // Close suggestions on click outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-box')) {
+                suggestions.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

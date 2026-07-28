@@ -1,0 +1,49 @@
+============================================================
+Poster CSV Generator
+============================================================
+
+📂 Loading movies from dataset/movie.csv
+   Found 4803 movies
+
+🖼️  Processing 4803 movies...
+
+   ⬇️  Fetching poster for: American Beauty                                    ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Metropolis                                         ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: My Life Without Me                                 ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Kill Bill: Vol. 1                                  ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Jarhead                                            ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: The Simpsons Movie                                 ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Eternal Sunshine of the Spotless Mind              ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Pirates of the Caribbean: Dead Man's Chest         ... ✅
+   ⬇️  Fetching poster for: A History of Violence                              ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: 8 Mile                                             ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Absolute Power                                     ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Walk the Line                                      ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Million Dollar Baby                                ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: American History X                                 ... ✅
+   ⬇️  Fetching poster for: War of the Worlds                                  ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Mars Attacks!                                      ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Before Sunrise                                     ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Memento                                            ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Before Sunset                                      ... ✅
+   ⬇️  Fetching poster for: Open Water                                         ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Indiana Jones and the Temple of Doom               ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Armageddon                                         ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Beverly Hills Cop II                               ... ✅
+   ⬇️  Fetching poster for: Lock, Stock and Two Smoking Barrels                ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Run Lola Run                                       ... ✅
+   ⬇️  Fetching poster for: Predator                                           ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Snatch                                             ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Scarface                                           ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Match Point                                        ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: The Untouchables                                   ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Charlie and the Chocolate Factory                  ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: The Lord of the Rings: The Two Towers              ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: The Lord of the Rings: The Return of the King      ... ✅
+   ⬇️  Fetching poster for: Spirited Away                                      ... ✅
+   ⬇️  Fetching poster for: Groundhog Day                                      ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Donnie Darko                                       ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Crouching Tiger, Hidden Dragon                     ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Akira                                              ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Star Trek: The Motion Picture                      ... ⚠️  (fallback)
+   ⬇️  Fetching poster for: Lost in Translation                                ... 

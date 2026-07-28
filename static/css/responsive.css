@@ -1,0 +1,487 @@
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Large Tablets & Small Laptops */
+@media (max-width: 1200px) {
+    nav {
+        padding: 18px 40px;
+    }
+    
+    .hero-content h1 {
+        font-size: 55px;
+    }
+    
+    .hero-content p {
+        font-size: 18px;
+    }
+    
+    .search-box {
+        width: 550px;
+    }
+    
+    .movie-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .details h1 {
+        font-size: 42px;
+    }
+    
+    .genre-tags {
+        justify-content: center;
+    }
+    
+    .action-buttons {
+        justify-content: center;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    nav {
+        padding: 15px 30px;
+        flex-wrap: wrap;
+    }
+    
+    nav ul {
+        gap: 20px;
+    }
+    
+    nav ul li a {
+        font-size: 13px;
+    }
+    
+    .hero-content h1 {
+        font-size: 42px;
+    }
+    
+    .hero-content p {
+        font-size: 16px;
+    }
+    
+    .search-box {
+        width: 450px;
+        height: 55px;
+    }
+    
+    .stats {
+        gap: 40px;
+    }
+    
+    .stats h2 {
+        font-size: 28px;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .poster img {
+        width: 250px;
+    }
+    
+    .details h1 {
+        font-size: 36px;
+    }
+    
+    .genre-container {
+        gap: 12px;
+    }
+    
+    .genre-tag {
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+    
+    .recommend-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+    
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+    
+    .section-header h2 {
+        font-size: 30px;
+    }
+}
+
+/* Mobile Landscape & Small Tablets */
+@media (max-width: 768px) {
+    nav {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .logo {
+        font-size: 22px;
+    }
+    
+    nav ul {
+        gap: 12px;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    nav ul li a {
+        font-size: 12px;
+    }
+    
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 120px 20px 100px;
+    }
+    
+    .hero-content h1 {
+        font-size: 36px;
+    }
+    
+    .hero-content p {
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 12px 28px;
+        font-size: 14px;
+    }
+    
+    .search-box {
+        width: 100%;
+        height: 50px;
+    }
+    
+    .search-box input {
+        font-size: 15px;
+        padding: 0 15px;
+    }
+    
+    .search-box button {
+        width: 60px;
+        font-size: 20px;
+    }
+    
+    .stats {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin-top: 40px;
+        gap: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .stats h2 {
+        font-size: 24px;
+    }
+    
+    .stats p {
+        font-size: 12px;
+    }
+    
+    .scroll-down {
+        display: none;
+    }
+    
+    .trending, .genres, .features {
+        padding: 60px 5%;
+    }
+    
+    .section-header h2 {
+        font-size: 26px;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .movie-card {
+        min-width: 220px;
+        height: 360px;
+    }
+    
+    .movie-slider {
+        gap: 15px;
+    }
+    
+    .movie-info h3 {
+        font-size: 18px;
+    }
+    
+    .poster img {
+        width: 200px;
+    }
+    
+    .details h1 {
+        font-size: 30px;
+    }
+    
+    .overview {
+        font-size: 15px;
+    }
+    
+    .genre-tags .genre-tag {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-buttons .watch-btn,
+    .favorite {
+        text-align: center;
+    }
+    
+    .recommend-page {
+        padding: 100px 5% 40px;
+    }
+    
+    .recommend-page h1 {
+        font-size: 28px;
+    }
+    
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .search-container input {
+        border-radius: 12px 12px 0 0;
+    }
+    
+    .search-container #search-btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 0 0 12px 12px;
+    }
+    
+    #suggestions {
+        right: 0;
+    }
+    
+    .recommend-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+    
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .footer-links a:hover {
+        padding-left: 0;
+    }
+    
+    .chatbot {
+        padding: 60px 5%;
+    }
+    
+    .chat-box {
+        min-height: 250px;
+        padding: 15px;
+    }
+    
+    .chat-input {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .chat-input button {
+        width: 100%;
+    }
+    
+    .dashboard-page {
+        padding: 100px 5% 40px;
+    }
+    
+    .dashboard-welcome {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .dashboard-welcome h1 {
+        font-size: 26px;
+    }
+    
+    .auth-card {
+        padding: 35px 25px;
+    }
+    
+    .auth-header h2 {
+        font-size: 24px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    nav {
+        padding: 10px 15px;
+    }
+    
+    .logo {
+        font-size: 18px;
+    }
+    
+    nav ul {
+        gap: 8px;
+    }
+    
+    nav ul li a {
+        font-size: 11px;
+    }
+    
+    .btn {
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+    
+    .hero {
+        padding: 100px 15px 80px;
+    }
+    
+    .hero-content h1 {
+        font-size: 28px;
+    }
+    
+    .hero-content p {
+        font-size: 14px;
+    }
+    
+    .tag {
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+    
+    .search-box {
+        height: 45px;
+    }
+    
+    .search-box input {
+        font-size: 14px;
+    }
+    
+    .search-box button {
+        width: 50px;
+        font-size: 18px;
+    }
+    
+    .stats {
+        gap: 15px;
+    }
+    
+    .stats h2 {
+        font-size: 20px;
+    }
+    
+    .movie-card {
+        min-width: 180px;
+        height: 300px;
+    }
+    
+    .movie-info {
+        padding: 15px;
+    }
+    
+    .movie-info h3 {
+        font-size: 16px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .watch-btn, .ai-btn {
+        font-size: 11px;
+        padding: 8px;
+    }
+    
+    .poster img {
+        width: 160px;
+    }
+    
+    .details h1 {
+        font-size: 26px;
+    }
+    
+    .rating {
+        font-size: 18px;
+    }
+    
+    .genre-tags .genre-tag {
+        font-size: 11px;
+        padding: 5px 12px;
+    }
+    
+    .overview {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    
+    .recommend-page h1 {
+        font-size: 24px;
+    }
+    
+    .recommend-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+    }
+    
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+    }
+    
+    .genre-page-header h1 {
+        font-size: 30px;
+    }
+    
+    .chatbot h2 {
+        font-size: 24px;
+    }
+    
+    .auth-card {
+        padding: 25px 20px;
+    }
+    
+    .profile-card {
+        padding: 30px 25px;
+    }
+    
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+}

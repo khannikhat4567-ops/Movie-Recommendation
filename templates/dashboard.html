@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <div class="dashboard-welcome">
+            <div class="avatar">{{ username[:2]|upper }}</div>
+            <div>
+                <h1>Welcome, {{ username }}!</h1>
+                <p>Your personal movie dashboard</p>
+            </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <div class="card-header">
+                <i class="ri-heart-fill"></i>
+                <h2>Your Favorites</h2>
+            </div>
+            {% if favorites %}
+            <div class="dashboard-movies">
+                {% for movie in favorites %}
+                <a href="/movie/{{ movie.title }}" class="dashboard-movie-item">
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                    <div class="movie-item-info">
+                        <h4>{{ movie.title }}</h4>
+                        <span>⭐ {{ movie.rating }}</span>
+                        <p>{{ movie.genre[:30] }}{% if movie.genre|length > 30 %}...{% endif %}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="ri-heart-line"></i>
+                <p>No favorites yet. Start exploring movies!</p>
+                <a href="/recommendation" class="btn-primary">Find Movies</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-header">
+                <i class="ri-time-line"></i>
+                <h2>Recently Viewed</h2>
+            </div>
+            {% if history %}
+            <div class="dashboard-movies">
+                {% for movie in history %}
+                <a href="/movie/{{ movie.title }}" class="dashboard-movie-item">
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                    <div class="movie-item-info">
+                        <h4>{{ movie.title }}</h4>
+                        <span>⭐ {{ movie.rating }}</span>
+                        <p>{{ movie.genre[:30] }}{% if movie.genre|length > 30 %}...{% endif %}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="ri-movie-line"></i>
+                <p>No movies viewed yet.</p>
+                <a href="/#trending" class="btn-primary">Browse Movies</a>
+            </div>
+            {% endif %}
+        </div>
+</section>
+{% endblock %}

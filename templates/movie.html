@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="movie-hero" style="background-image:url('{{ movie.backdrop }}')">
+    <div class="movie-overlay">
+        <div class="movie-container">
+            <div class="poster">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}"
+                     onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+            </div>
+            <div class="details">
+                <h1>{{ movie.title }}</h1>
+                <div class="rating">⭐ {{ movie.rating }}</div>
+                <div class="genre-tags">
+                    {% for g in movie.genre.split(',') %}
+                    <a href="/genre/{{ g.strip() }}" class="genre-tag">{{ g.strip() }}</a>
+                    {% endfor %}
+                </div>
+                <p class="overview">{{ movie.overview }}</p>
+                <div class="action-buttons">
+                    <button class="watch-btn" onclick="window.open('https://www.youtube.com/results?search_query={{ movie.title }} trailer', '_blank')">
+                        ▶ Watch Trailer
+                    </button>
+                    {% if session.user_id %}
+                    <button class="favorite" onclick="toggleFavorite('{{ movie.title }}', this)">
+                        ❤ Favorite
+                    </button>
+                    {% endif %}
+                </div>
+                <div class="ai-box">
+                    <h3>🤖 Why AI Recommended This?</h3>
+                    <ul>
+                        <li>Similar Storyline</li>
+                        <li>Similar Genres</li>
+                        <li>High User Rating</li>
+                        <li>Matching Keywords</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+        </section>
+
+<section class="similar">
+    <h2>Similar Movies</h2>
+    {% if recommendations %}
+    <div class="movie-slider">
+        {% for item in recommendations %}
+        <a href="/movie/{{ item.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ item.poster }}" alt="{{ item.title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                <div class="movie-info">
+                    <h3>{{ item.title }}</h3>
+                    <span>⭐ {{ item.rating }}</span>
+                    <p>{{ item.genre[:40] }}{% if item.genre|length > 40 %}...{% endif %}</p>
+                    <div class="buttons">
+                        <button class="watch-btn" onclick="event.preventDefault(); window.location.href='/movie/{{ item.title }}'">View</button>
+                        <button class="ai-btn" onclick="event.preventDefault(); window.location.href='/recommendation?movie={{ item.title }}'">AI Similar</button>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-results">No similar movies found.</p>
+    {% endif %}
+</section>
+
+<script>
+function toggleFavorite(title, btn) {
+    fetch('/favorite/' + encodeURIComponent(title), { method: 'POST' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                btn.classList.toggle('favorited');
+                btn.textContent = btn.classList.contains('favorited') ? '❤ Favorited' : '❤ Favorite';
+            }
+            alert(data.message);
+        })
+        .catch(err => alert('Error: ' + err));
+}
+</script>
+
+{% endblock %}

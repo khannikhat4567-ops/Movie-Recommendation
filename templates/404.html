@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-container">
+        <i class="ri-movie-2-line"></i>
+        <h1>404</h1>
+        <h2>Movie Not Found</h2>
+        <p>We couldn't find "{{ title }}". Try searching for a different movie.</p>
+        <div class="error-actions">
+            <a href="/" class="btn-primary">Go Home</a>
+            <a href="/recommendation" class="btn-secondary">Try Recommendations</a>
+        </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="genre-page">
+    <div class="genre-page-header">
+        <h1>{{ genre }}</h1>
+        <p>Discover the best {{ genre }} movies</p>
+    </div>
+
+    {% if movies %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+        <a href="/movie/{{ movie.title }}" class="movie-link">
+            <div class="movie-card">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <span>⭐ {{ movie.rating }}</span>
+                    <p>{{ movie.genre[:40] }}{% if movie.genre|length > 40 %}...{% endif %}</p>
+                    <div class="buttons">
+                        <button class="watch-btn" onclick="event.preventDefault(); window.location.href='/movie/{{ movie.title }}'">View</button>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="ri-movie-line"></i>
+        <p>No movies found for this genre.</p>
+        <a href="/#genres" class="btn-primary">Browse Other Genres</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

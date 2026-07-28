@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="recommend-page">
+    <h1>AI Movie Recommendation</h1>
+    <p class="subtitle">Search a movie and let AI recommend similar ones.</p>
+
+    <div class="search-container">
+        <input type="text" id="movie-search" placeholder="Search movies..." autocomplete="off">
+        <button id="search-btn"><i class="ri-search-line"></i></button>
+        <div id="suggestions"></div>
+    </div>
+
+    <div id="recommendations" class="recommend-grid">
+        {% if recommendations %}
+            {% for item in recommendations %}
+            <a href="/movie/{{ item.title }}" class="movie-link">
+                <div class="movie-card">
+                    <img src="{{ item.poster }}" alt="{{ item.title }}" loading="lazy"
+                         onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                    <div class="movie-info">
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.genre[:40] }}{% if item.genre|length > 40 %}...{% endif %}</p>
+                        <span>⭐ {{ item.rating }}</span>
+                        <h4>{{ item.score }}% Match</h4>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        {% endif %}
+    </div>
+</section>
+
+<section class="chatbot">
+    <h2>🤖 AI Movie Assistant</h2>
+    <p class="subtitle">Ask me for movie recommendations by genre, mood, or title!</p>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chat-input">
+        <input type="text" id="message" placeholder="e.g. Recommend me action movies..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</section>
+
+<script>
+const search = document.getElementById("movie-search");
+const searchBtn = document.getElementById("search-btn");
+const suggestions = document.getElementById("suggestions");
+const recommendationBox = document.getElementById("recommendations");
+
+search.addEventListener("keyup", function() {
+    const query = this.value.trim();
+    if (query.length < 2) {
+        suggestions.innerHTML = "";
+        suggestions.style.display = 'none';
+        return;
+    }
+
+    fetch("/search?query=" + encodeURIComponent(query))
+        .then(res => res.json())
+        .then(data => {
+            suggestions.innerHTML = "";
+            suggestions.style.display = data.length ? 'block' : 'none';
+            data.forEach(movie => {
+                let div = document.createElement("div");
+                div.className = "suggestion";
+                div.innerHTML = movie;
+                div.onclick = () => loadRecommendation(movie);
+                suggestions.appendChild(div);
+            });
+        });
+});
+
+searchBtn.addEventListener("click", function() {
+    const query = search.value.trim();
+    if (query) {
+        loadRecommendation(query);
+    }
+});
+
+function loadRecommendation(movie) {
+    fetch("/recommend/" + encodeURIComponent(movie))
+        .then(res => res.json())
+        .then(data => {
+            recommendationBox.innerHTML = "";
+            suggestions.innerHTML = "";
+            suggestions.style.display = 'none';
+            search.value = movie;
+
+            if (data.length === 0) {
+                recommendationBox.innerHTML = '<p class="no-results">No recommendations found for this movie.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const genreDisplay = item.genre ? (item.genre.length > 40 ? item.genre.substring(0, 40) + '...' : item.genre) : '';
+                recommendationBox.innerHTML += `
+                    <a href="/movie/${encodeURIComponent(item.title)}" class="movie-link">
+                        <div class="movie-card">
+                            <img src="${item.poster}" alt="${item.title}" loading="lazy"
+                                 onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                            <div class="movie-info">
+                                <h3>${item.title}</h3>
+                                <p>${genreDisplay}</p>
+                                <span>⭐ ${item.rating}</span>
+                                <h4>${item.score}% Match</h4>
+                            </div>
+                    </a>
+                `;
+            });
+        });
+}
+
+function sendMessage() {
+    const input = document.getElementById("message");
+    const chatBox = document.getElementById("chat-box");
+    const query = input.value.trim();
+    if (!query) return;
+
+    chatBox.innerHTML += `<div class="user-msg"><b>You:</b> ${query}</div>`;
+    input.value = "";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: query })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.length > 0) {
+            let responseHtml = '<div class="ai-msg"><b>AI:</b> I found these movies for you:<br><div class="chat-movie-list">';
+            data.forEach(m => {
+                const genreDisplay = m.genre ? (m.genre.length > 30 ? m.genre.substring(0, 30) + '...' : m.genre) : '';
+                responseHtml += `
+                    <a href="/movie/${encodeURIComponent(m.title)}" class="chat-movie-item">
+                        <img src="${m.poster}" alt="${m.title}" 
+                             onerror="this.onerror=null;this.src='/static/images/poster-placeholder.svg'">
+                        <div>
+                            <strong>${m.title}</strong>
+                            <span>⭐ ${m.rating}</span>
+                            <small>${genreDisplay}</small>
+                        </div>
+                    </a>
+                `;
+            });
+            responseHtml += '</div>';
+            chatBox.innerHTML += responseHtml;
+        } else {
+            chatBox.innerHTML += `<div class="ai-msg"><b>AI:</b> Sorry, I couldn't find any movies for that. Try asking for a genre like "action" or "comedy" or a mood like "funny" or "scary".</div>`;
+        }
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(() => {
+        chatBox.innerHTML += `<div class="ai-msg"><b>AI:</b> Sorry, something went wrong. Please try again.</div>`;
+    });
+}
+
+// Auto-load suggestions from URL params
+const urlParams = new URLSearchParams(window.location.search);
+const movieParam = urlParams.get('movie');
+if (movieParam) {
+    search.value = movieParam;
+    loadRecommendation(movieParam);
+}
+</script>
+
+{% endblock %}

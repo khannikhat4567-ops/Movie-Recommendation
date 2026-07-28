@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="profile-page">
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-avatar">{{ username[:2]|upper }}</div>
+            <h1>{{ username }}</h1>
+            <p class="profile-email">{{ email }}</p>
+            <div class="profile-details">
+                <div class="profile-detail-item">
+                    <i class="ri-calendar-line"></i>
+                    <span>Member since: {{ created_at[:10] if created_at else 'N/A' }}</span>
+                </div>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <h3><a href="/dashboard">View Dashboard</a></h3>
+                    <p>Manage favorites & history</p>
+                </div>
+            <div class="profile-actions">
+                <a href="/dashboard" class="btn-primary">Dashboard</a>
+                <a href="/logout" class="btn-secondary">Logout</a>
+            </div>
+    </div>
+</section>
+{% endblock %}
